@@ -54,7 +54,7 @@ class Settings:
         # ── Google AI ────────────────────────────────────────────────────────
         # Primary model: Gemini 3.1 Flash — fastest multimodal model with
         # Google Search Grounding (google_search_retrieval) support
-        self.GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash")
+        self.GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite-preview")
 
         # ── Google Cloud ─────────────────────────────────────────────────────
         self.GOOGLE_CLOUD_PROJECT: str = os.getenv("GOOGLE_CLOUD_PROJECT", "")

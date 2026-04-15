@@ -1,7 +1,7 @@
 """Gemini API service — ALL generative AI calls are routed through this module.
 
 Google Services Integrated (6 total):
-  1. **Gemini API** (``gemini-3.1-flash``)  — core reasoning, intent extraction,
+  1. **Gemini API** (``gemini-3.1-flash-lite-preview``)  — core reasoning, intent extraction,
      multi-agent orchestration, vision document analysis.
   2. **Google Search Grounding** (``google_search_retrieval``)  — real-time scheme
      data fetched from official government portals at inference time.
@@ -30,8 +30,8 @@ from app.core.logging import get_logger
 logger = get_logger()
 settings = get_settings()
 
-# Primary model — Gemini 3.1 Flash: fastest multimodal model with Search Grounding
-GEMINI_MODEL: str = "gemini-3.1-flash"
+# Primary model — reads from settings (env var GEMINI_MODEL), defaults to gemini-3.1-flash-lite-preview
+GEMINI_MODEL: str = settings.GEMINI_MODEL or "gemini-3.1-flash-lite-preview"
 
 # Google Search Grounding tool identifier (used for real-time scheme data)
 _GOOGLE_SEARCH_RETRIEVAL_TOOL: dict[str, dict] = {"google_search": {}}
