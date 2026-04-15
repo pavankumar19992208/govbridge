@@ -14,11 +14,14 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules')) {
-              if (id.includes('react') || id.includes('react-dom')) {
+              if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
                 return 'vendor-react';
               }
               if (id.includes('@tanstack')) {
                 return 'vendor-query';
+              }
+              if (id.includes('lucide-react')) {
+                return 'vendor-icons';
               }
               return 'vendor'; // all other node dependencies
             }
