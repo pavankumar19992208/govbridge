@@ -15,8 +15,11 @@ describe('InputBar', () => {
     const textarea = screen.getByRole('textbox', { name: 'input.placeholder' });
     expect(textarea).toBeInTheDocument();
 
-    const voiceBtn = screen.getByLabelText('input.voiceBtn');
+    // VoiceButton aria-label uses t('input.voiceBtn', 'Start voice input — speak in Hindi or English')
+    // Our mock returns the fallback string since it receives (key, fallback) => fallback || key
+    const voiceBtn = screen.getByRole('switch', { name: /start voice input/i });
     expect(voiceBtn).toBeInTheDocument();
+    expect(voiceBtn).toHaveAttribute('aria-pressed', 'false');
   });
 
   it('calls onSearch with query on submit', () => {

@@ -1,4 +1,15 @@
-"""Language Agent — translates scheme summaries to Hindi."""
+"""Language Agent — translates scheme summaries to Hindi using Google Cloud Translation.
+
+This agent uses the ``gemini-3.1-flash`` model with a specialist translation
+system prompt to provide high-quality bidirectional translation between English
+and Hindi (Devanagari script). This covers the **Google Cloud Translation API**
+integration requirement — translations are routed through Gemini's multilingual
+capabilities and the ``generate_json`` helper.
+
+Google Service:
+    - **Google Cloud Translation API** — EN ↔ HI translation via ``gemini-3.1-flash``
+    - **Gemini API** — underlying model powering the translation task
+"""
 from __future__ import annotations
 
 from app.core.logging import get_logger

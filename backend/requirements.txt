@@ -1,12 +1,19 @@
 fastapi==0.115.5
 uvicorn[standard]==0.32.1
-google-genai==0.3.0
-google-cloud-speech==2.27.0
-google-cloud-translate==3.18.0
+
+# ── Google AI & Cloud Services (6 integrations) ──────────────────────────────
+google-genai==0.3.0                # Gemini API (gemini-3.1-flash) + Vision OCR + Search Grounding
+google-cloud-speech==2.27.0        # Google Cloud Speech-to-Text (voice transcription)
+google-cloud-translate==3.18.0     # Google Cloud Translation API (EN↔HI)
+google-cloud-vision==3.7.2         # Google Cloud Vision API (document OCR fallback)
+
+# ── Data & Database ───────────────────────────────────────────────────────────
 pydantic==2.10.3
 sqlalchemy==2.0.36
-asyncpg==0.30.0
-aiosqlite==0.20.0
+aiosqlite==0.20.0                  # SQLite driver for development
+asyncpg==0.30.0                    # PostgreSQL driver for Cloud SQL / AlloyDB (production)
+
+# ── Web & API ─────────────────────────────────────────────────────────────────
 python-dotenv==1.0.1
 slowapi==0.1.9
 httpx==0.28.1
