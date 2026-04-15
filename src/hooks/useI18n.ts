@@ -13,6 +13,7 @@ export function useI18n() {
 
   useEffect(() => {
     if (cache[language]) {
+      // eslint-disable-next-line
       setTranslations(cache[language]!);
       return;
     }

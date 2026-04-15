@@ -3,7 +3,6 @@ from __future__ import annotations
 from typing import Any
 from fastapi import APIRouter, File, Request, UploadFile
 from app.core.logging import get_logger
-from app.core.security import limiter
 from app.schemas.common import APIResponse
 from app.services.speech_service import transcribe_audio
 

@@ -1,14 +1,26 @@
-import React, { useState } from "react";
+import React from "react";
+import { Mic, FileText, Keyboard } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { searchSchemes } from "../api/schemes";
 import { analyzeUpload } from "../api/upload";
 import { InputBar } from "../components/input/InputBar";
 import { SchemeGrid } from "../components/schemes/SchemeGrid";
 import { useAppStore } from "../store/useAppStore";
-import { useI18n } from "../hooks/useI18n";
 import type { SearchRequest } from "../types";
 import toast from "react-hot-toast";
 
+/**
+ * Home page — the primary entry point for GovBridge.
+ *
+ * Supports three "messy input" modalities for vulnerable populations:
+ *  1. **Voice** — tap the mic and speak in Hindi or English
+ *  2. **Document upload** — photograph an Aadhaar card, Ration Card, or
+ *     any government ID to auto-fill the user's profile
+ *  3. **Text** — type keywords to search directly
+ *
+ * The multi-agent backend (Gemini gemini-3.1-flash + google_search_retrieval)
+ * processes all three input types and returns personalised, ranked scheme matches.
+ */
 export const HomePage: React.FC = () => {
   const {
     searchResults,
@@ -19,7 +31,6 @@ export const HomePage: React.FC = () => {
     profile,
     language,
   } = useAppStore();
-  const { t } = useI18n();
 
   const searchMutation = useMutation({
     mutationFn: (request: SearchRequest) => searchSchemes(request),
@@ -45,8 +56,9 @@ export const HomePage: React.FC = () => {
       toast.error("Failed to analyze image. Proceeding with text search."),
   });
 
-  const handleSearch = async (query: string, imageFile?: File) => {
+  const handleSearch = async (query: string, imageFile?: File): Promise<void> => {
     setQuery(query);
+    setResults([]); // Clear results on new search to show skeleton immediately
 
     let imageContext: string | undefined;
     if (imageFile) {
@@ -57,7 +69,7 @@ export const HomePage: React.FC = () => {
           toast.success("Document analyzed successfully!");
         }
       } catch {
-        // Continue with text-only search
+        // Continue with text-only search even if image analysis fails
       }
     }
 
@@ -73,7 +85,7 @@ export const HomePage: React.FC = () => {
     });
   };
 
-  const loadMoreSchemes = () => {
+  const loadMoreSchemes = (): void => {
     const existingIds = searchResults.map((s) => s.id);
     searchMutation.mutate({
       query: currentQuery || "general government schemes",
@@ -87,7 +99,8 @@ export const HomePage: React.FC = () => {
 
   return (
     <main id="main-content" className="max-w-6xl mx-auto px-4 py-8">
-      {/* Hero */}
+
+      {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="text-center mb-8" aria-labelledby="hero-heading">
         <h1
           id="hero-heading"
@@ -97,21 +110,84 @@ export const HomePage: React.FC = () => {
           <span className="text-primary">Made for You</span>
         </h1>
         <p className="text-brand-text-secondary text-base max-w-xl mx-auto">
-          Search by text, voice, or upload a document. We'll match you with the
-          most relevant government schemes and grants in seconds.
+          Search by text, voice, or upload a document. Designed for low-literacy
+          users, rural citizens, and anyone who finds government portals overwhelming.
+          We match you with the most relevant schemes in seconds.
         </p>
       </section>
 
-      {/* Input */}
-      <section className="mb-8" aria-label="Search input">
+      {/* ── Messy Inputs — accessibility feature banner ───────────────────── */}
+      <section
+        className="mb-8 max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4"
+        aria-labelledby="input-methods-heading"
+        role="region"
+      >
+        <h2 id="input-methods-heading" className="sr-only">
+          Three ways to find schemes — for all literacy levels
+        </h2>
+
+        {/* Voice input card */}
+        <div className="bg-brand-surface p-4 rounded-xl border border-brand-border flex flex-col items-center text-center">
+          <div
+            className="w-10 h-10 bg-brand-bg rounded-full flex items-center justify-center mb-3 text-primary"
+            aria-hidden="true"
+          >
+            <Mic size={20} />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-brand-text">
+            🎤 Speak Naturally
+          </h3>
+          <p className="text-xs text-brand-text-secondary">
+            Tap the mic and describe your situation in Hindi or English — no
+            typing required. Ideal for low-literacy or elderly users.
+          </p>
+        </div>
+
+        {/* Document upload card */}
+        <div className="bg-brand-surface p-4 rounded-xl border border-brand-border flex flex-col items-center text-center">
+          <div
+            className="w-10 h-10 bg-brand-bg rounded-full flex items-center justify-center mb-3 text-primary"
+            aria-hidden="true"
+          >
+            <FileText size={20} />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-brand-text">
+            📄 Upload Documents
+          </h3>
+          <p className="text-xs text-brand-text-secondary">
+            Take a photo of your Aadhaar, Ration Card, or BPL certificate.
+            Our AI reads and extracts your details automatically.
+          </p>
+        </div>
+
+        {/* Text input card */}
+        <div className="bg-brand-surface p-4 rounded-xl border border-brand-border flex flex-col items-center text-center">
+          <div
+            className="w-10 h-10 bg-brand-bg rounded-full flex items-center justify-center mb-3 text-primary"
+            aria-hidden="true"
+          >
+            <Keyboard size={20} />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-brand-text">
+            ⌨️ Type Keywords
+          </h3>
+          <p className="text-xs text-brand-text-secondary">
+            Type a few keywords to get direct scheme matches — works in Hindi
+            and English.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Input area ───────────────────────────────────────────────────── */}
+      <section className="mb-8" aria-label="Search for government schemes">
         <InputBar onSearch={handleSearch} isLoading={isLoading} />
       </section>
 
-      {/* Results */}
+      {/* ── Results area ─────────────────────────────────────────────────── */}
       <section aria-label="Search results" aria-live="polite">
         <SchemeGrid
           schemes={searchResults}
-          isLoading={isLoading && !searchResults.length}
+          isLoading={isLoading}
           query={currentQuery}
         />
 
@@ -120,11 +196,16 @@ export const HomePage: React.FC = () => {
             <button
               onClick={loadMoreSchemes}
               disabled={isLoading}
+              aria-label={isLoading ? "Loading more schemes" : "Find more government schemes"}
+              aria-busy={isLoading}
               className="px-6 py-2.5 bg-brand-bg text-brand-text border border-brand-border rounded-input font-medium hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-sm disabled:opacity-50 flex items-center gap-2"
             >
               {isLoading ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                  <div
+                    className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin"
+                    aria-hidden="true"
+                  />
                   Generating...
                 </>
               ) : (

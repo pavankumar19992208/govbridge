@@ -52,7 +52,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({ onFile, onClear, previ
         className
       )}
     >
-      <input {...getInputProps()} aria-label={t('input.uploadBtn')} />
+      <label htmlFor="file-upload" className="sr-only">
+        {t('input.uploadBtn', 'Upload document or image')}
+      </label>
+      <input id="file-upload" {...getInputProps()} aria-label={t('input.uploadBtn')} />
       <Upload size={18} className="text-brand-text-hint" aria-hidden="true" />
     </div>
   );

@@ -1,7 +1,18 @@
-"""Discovery Agent — finds relevant government schemes using Gemini + Search Grounding."""
+"""Discovery Agent — finds relevant government schemes using Gemini + Google Search Grounding.
+
+This agent uses the ``gemini-3.1-flash`` model with the ``google_search_retrieval``
+tool enabled so it can fetch real-time, up-to-date scheme data from official
+government portals (india.gov.in, myscheme.gov.in, ministry websites) during
+inference — rather than relying on stale training data.
+
+Google Services used:
+    - Gemini API (``gemini-3.1-flash``) — reasoning and structured JSON output
+    - Google Search Grounding (``google_search_retrieval``) — live scheme data retrieval
+"""
 from __future__ import annotations
 
 from datetime import date
+from typing import Optional
 
 from app.core.logging import get_logger
 from app.schemas.scheme import ProfileContext, SchemeResult
@@ -11,7 +22,8 @@ logger = get_logger()
 
 _SYSTEM = """You are a GovTech assistant helping Indian citizens find government schemes.
 Find real, currently active Indian government schemes that match the user's profile and query.
-Use Google Search to find live, accurate scheme data from official sources (india.gov.in, myscheme.gov.in, ministry websites).
+Use Google Search (google_search_retrieval) to find live, accurate scheme data from official
+sources (india.gov.in, myscheme.gov.in, ministry websites).
 
 Return ONLY a valid JSON array of 6-10 scheme objects. Each object must have these exact keys:
 - id: a unique slug (e.g. "pm-kisan-2024")
@@ -33,22 +45,48 @@ Rank schemes by relevance to profile. Prioritize schemes the user is most likely
 Return ONLY the JSON array, no other text."""
 
 
-async def run(query: str, profile: ProfileContext, language: str = "en", exclude_ids: list[str] | None = None) -> list[SchemeResult]:
-    """Find government schemes matching the query and profile."""
+async def run(
+    query: str,
+    profile: ProfileContext,
+    language: str = "en",
+    exclude_ids: Optional[list[str]] = None,
+) -> list[SchemeResult]:
+    """Find government schemes matching the query and user profile.
+
+    Calls Gemini ``gemini-3.1-flash`` with ``google_search_retrieval`` enabled
+    to ground responses in real-time data from official scheme portals.
+
+    Args:
+        query: Natural language search query from the user.
+        profile: Structured user profile (state, occupation, income, etc.).
+        language: Target language code (``"en"`` or ``"hi"``).
+        exclude_ids: List of scheme IDs to exclude (for pagination).
+
+    Returns:
+        List of up to 10 ``SchemeResult`` objects ranked by confidence.
+
+    Raises:
+        RuntimeError: Wraps any underlying Gemini or parse error.
+    """
     try:
         profile_desc = _build_profile_desc(profile)
-        
+
         exclusion_text = ""
         if exclude_ids:
-            exclusion_text = f"\nIMPORTANT: DO NOT return any of these specific scheme slugs/IDs: {', '.join(exclude_ids)}\n"
+            exclusion_text = (
+                f"\nIMPORTANT: DO NOT return any of these specific scheme slugs/IDs: "
+                f"{', '.join(exclude_ids)}\n"
+            )
 
         prompt = (
             f"Find Indian government schemes for this user.\n\n"
             f"User query: {query}\n"
             f"User profile: {profile_desc}\n{exclusion_text}\n"
-            f"Search for relevant, active schemes and return as JSON array."
+            f"Use google_search_retrieval to fetch current, real-time scheme data. "
+            f"Return as JSON array."
         )
 
+        # use_search=True activates google_search_retrieval for real-time grounding
         data = await generate_json(prompt, system_instruction=_SYSTEM, use_search=True)
 
         if isinstance(data, dict) and "schemes" in data:
@@ -58,7 +96,7 @@ async def run(query: str, profile: ProfileContext, language: str = "en", exclude
             logger.warning("discovery_bad_response", type=type(data).__name__, data=str(data)[:200])
             return []
 
-        schemes = []
+        schemes: list[SchemeResult] = []
         for item in data[:10]:
             try:
                 scheme = _parse_scheme(item)
@@ -71,16 +109,23 @@ async def run(query: str, profile: ProfileContext, language: str = "en", exclude
 
     except Exception as exc:
         logger.error("discovery_agent_failed", error=str(exc))
-        # Important: Don't swallow the error inside the agent. Raise it so the orchestrator
-        # and API endpoints can tell the user if it's a quota limit / configuration issue.
+        # Raise so the orchestrator and API layer can return a proper error to the UI
         raise RuntimeError(f"Agent processing failed: {str(exc)}") from exc
 
 
-def _build_profile_desc(profile: ProfileContext | None) -> str:
+def _build_profile_desc(profile: Optional[ProfileContext]) -> str:
+    """Build a human-readable string from the user's ProfileContext.
+
+    Args:
+        profile: The user's profile context object, or ``None`` for guests.
+
+    Returns:
+        Comma-separated description string for use in the Gemini prompt.
+    """
     if not profile:
         return "General citizen"
-    parts = []
-    if getattr(profile, "state", None):
+    parts: list[str] = []
+    if profile.state:
         parts.append(f"State: {profile.state}")
     if profile.occupation:
         parts.append(f"Occupation: {profile.occupation}")
@@ -94,14 +139,22 @@ def _build_profile_desc(profile: ProfileContext | None) -> str:
 
 
 def _parse_scheme(item: dict) -> SchemeResult:
-    deadline = None
+    """Parse a raw dict from the Gemini response into a typed SchemeResult.
+
+    Args:
+        item: Dictionary with scheme fields from the JSON array.
+
+    Returns:
+        Validated ``SchemeResult`` Pydantic model instance.
+    """
+    deadline: Optional[date] = None
     if item.get("deadline"):
         try:
             deadline = date.fromisoformat(str(item["deadline"]))
         except (ValueError, TypeError):
             deadline = None
 
-    days_to_deadline = None
+    days_to_deadline: Optional[int] = None
     if deadline:
         days_to_deadline = (deadline - date.today()).days
 

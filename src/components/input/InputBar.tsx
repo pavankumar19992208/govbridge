@@ -75,7 +75,12 @@ export const InputBar: React.FC<InputBarProps> = ({ onSearch, isLoading = false 
           {/* Text input */}
           <div className="flex-1 min-w-0">
             {isListening && (
-              <p className="text-xs text-error mb-1 px-1 animate-pulse" aria-live="polite">
+              <p
+                id="voice-status"
+                className="text-xs text-error mb-1 px-1 animate-pulse"
+                aria-live="polite"
+                role="status"
+              >
                 {t('input.listening', 'Listening...')}
               </p>
             )}
@@ -91,6 +96,7 @@ export const InputBar: React.FC<InputBarProps> = ({ onSearch, isLoading = false 
               placeholder={isListening ? t('input.listening') : t('input.placeholder')}
               rows={1}
               aria-label={t('input.placeholder')}
+              aria-describedby={isListening ? 'voice-status' : undefined}
               className={cn(
                 'w-full resize-none bg-transparent text-brand-text placeholder-brand-text-hint',
                 'focus:outline-none text-sm leading-relaxed py-1.5 px-1',

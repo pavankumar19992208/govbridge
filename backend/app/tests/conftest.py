@@ -1,3 +1,4 @@
+# ruff: noqa: E402
 """Shared test fixtures."""
 from __future__ import annotations
 
@@ -12,7 +13,6 @@ os.environ["GOOGLE_API_KEY"] = "test-key-placeholder"
 from app.core.config import get_settings
 get_settings.cache_clear()
 
-import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine

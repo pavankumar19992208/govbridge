@@ -1,5 +1,5 @@
 import api from './client';
-import type { Language, Scheme, SearchRequest, SearchResponse, UserProfile } from '../types';
+import type { Language, Scheme, SearchRequest, SearchResponse } from '../types';
 import { useAppStore } from '../store/useAppStore';
 
 export const searchSchemes = async (request: SearchRequest): Promise<SearchResponse> => {

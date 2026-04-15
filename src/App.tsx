@@ -1,5 +1,5 @@
 import React, { useState, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 
@@ -26,7 +26,6 @@ const queryClient = new QueryClient({
 
 function AppShell() {
   const [profileOpen, setProfileOpen] = useState(false);
-  const location = useLocation();
 
   return (
     <div className="min-h-screen bg-brand-bg flex flex-col">

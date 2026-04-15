@@ -33,7 +33,7 @@ async def run_batch(schemes: list[SchemeResult]) -> list[SchemeResult]:
         prompt = (
             f"Explain these {len(schemes)} Indian government schemes in detail:\n\n"
             + "\n---\n".join(scheme_texts) +
-            f"\n\nReturn an array of enriched JSON objects (one for each scheme) with documents, steps, and eligibility details."
+            "\n\nReturn an array of enriched JSON objects (one for each scheme) with documents, steps, and eligibility details."
         )
         
         data = await generate_json(prompt, system_instruction=_SYSTEM)

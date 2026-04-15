@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { useMutation } from '@tanstack/react-query';
 import { saveProfile } from '../../api/profile';
-import type { UserProfile, Occupation, Gender, Category_Caste, Language } from '../../types';
+import type { UserProfile, Occupation, Gender, Category_Caste } from '../../types';
 import { useAppStore } from '../../store/useAppStore';
 import { useI18n } from '../../hooks/useI18n';
 import { INDIAN_STATES, INCOME_BRACKETS } from '../../constants';

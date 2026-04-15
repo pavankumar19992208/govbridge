@@ -65,7 +65,7 @@ interface EligibilityBadgeProps {
 
 export const EligibilityBadge: React.FC<EligibilityBadgeProps> = ({ score, className }) => {
   const color = score >= 70 ? '#1D7A4E' : score >= 40 ? '#B45309' : '#C0392B';
-  const bg = score >= 70 ? '#E6F7ED' : score >= 40 ? '#FEF3E2' : '#FBEAE9';
+
   return (
     <div className={cn('flex flex-col gap-1', className)}>
       <div className="flex items-center justify-between text-xs text-brand-text-secondary">

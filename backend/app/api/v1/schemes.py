@@ -1,4 +1,8 @@
-"""Scheme routes — search, save, retrieve."""
+"""Scheme routes — search, save, retrieve.
+
+All routes are ``async def`` and use SQLAlchemy async sessions.
+Google services used here: Gemini API (via orchestrator), Google Search Grounding.
+"""
 from __future__ import annotations
 
 import uuid
@@ -11,7 +15,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents import orchestrator
 from app.core.database import get_db
 from app.core.logging import get_logger
-from app.core.security import limiter
 from app.models.scheme import SavedScheme
 from app.schemas.common import APIResponse
 from app.schemas.scheme import (
@@ -52,8 +55,12 @@ async def search_schemes(request: Request, body: SchemeSearchRequest) -> Any:
 
 
 @router.post("/save")
-async def save_scheme(body: SaveSchemeRequest, db: AsyncSession = Depends(get_db)) -> Any:
-    """Save a scheme to the user's saved list."""
+async def save_scheme(body: SaveSchemeRequest, db: AsyncSession = Depends(get_db)) -> dict:
+    """Save a scheme to the user's saved list.
+
+    Idempotent — saving the same scheme_id for the same session_id twice
+    returns ``already_existed=True`` on the second call.
+    """
     try:
         existing = await db.execute(
             select(SavedScheme).where(
@@ -72,8 +79,11 @@ async def save_scheme(body: SaveSchemeRequest, db: AsyncSession = Depends(get_db
             scheme_data=body.scheme_data.model_dump(mode="json"),
         )
         db.add(saved)
+        await db.commit()  # persist to DB — required for data durability
+        await db.refresh(saved)
         return APIResponse.ok({"saved": True}).model_dump(mode="json")
     except Exception as exc:
+        await db.rollback()
         logger.error("save_scheme_error", error=str(exc))
         return APIResponse.fail("Failed to save scheme.").model_dump(mode="json")
 
@@ -81,8 +91,8 @@ async def save_scheme(body: SaveSchemeRequest, db: AsyncSession = Depends(get_db
 @router.get("/saved")
 async def get_saved_schemes(
     session_id: str = Query(...), db: AsyncSession = Depends(get_db)
-) -> Any:
-    """Get all saved schemes for a session."""
+) -> dict:
+    """Get all saved schemes for a session, ordered newest first."""
     try:
         result = await db.execute(
             select(SavedScheme)

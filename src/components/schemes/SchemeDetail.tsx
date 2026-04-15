@@ -4,9 +4,6 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import {
   ArrowLeft,
   Heart,
-  Share2,
-  Calendar,
-  Bell,
   CheckSquare,
   ExternalLink,
 } from "lucide-react";
