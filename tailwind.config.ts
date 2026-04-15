@@ -56,15 +56,15 @@ const config: Config = {
         'card-hover': '0 4px 12px rgba(0,0,0,0.10)',
         input: '0 4px 16px rgba(27,108,168,0.12)',
       },
-    },
-    keyframes: {
-      shimmer: {
-        '0%': { transform: 'translateX(-100%)' },
-        '100%': { transform: 'translateX(100%)' },
+      keyframes: {
+        shimmer: {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(200%)' },
+        },
       },
-    },
-    animation: {
-      shimmer: 'shimmer 1.5s infinite',
+      animation: {
+        shimmer: 'shimmer 1.8s ease-in-out infinite',
+      },
     },
   },
   plugins: [typography],

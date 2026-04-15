@@ -8,11 +8,15 @@ import { cn } from '../../utils';
 /**
  * A fully accessible skeleton loader that mimics the layout of a SchemeCard.
  *
+ * The shimmer effect comes from the `.skeleton` CSS class defined in
+ * `index.css` which uses a `::after` pseudo-element with the `@keyframes shimmer`
+ * animation — this guarantees it works regardless of Tailwind JIT output.
+ *
  * Accessibility:
  *  - `role="status"` announces loading state to screen readers
  *  - `aria-busy="true"` signals the region is updating
  *  - `aria-label` provides descriptive text for assistive technology
- *  - Decorative shimmer elements use `aria-hidden="true"`
+ *  - Decorative elements use `aria-hidden="true"`
  */
 export const SkeletonSchemeCard: React.FC<{ className?: string }> = ({ className }) => (
   <div
@@ -26,44 +30,38 @@ export const SkeletonSchemeCard: React.FC<{ className?: string }> = ({ className
     aria-label="Loading scheme"
     data-testid="skeleton-card"
   >
-    {/* Shimmer overlay */}
-    <div
-      className="absolute inset-0 -translate-x-full animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/10 to-transparent"
-      aria-hidden="true"
-    />
-
     {/* Top accent bar */}
     <div className="absolute top-0 left-0 right-0 h-1 rounded-t-card skeleton" aria-hidden="true" />
 
     {/* Category badge + save button row */}
     <div className="flex items-center justify-between mt-1" aria-hidden="true">
-      <div className="skeleton h-5 w-20 rounded-pill" />
+      <div className="skeleton h-5 w-20 rounded-full" />
       <div className="skeleton h-7 w-7 rounded-full" />
     </div>
 
     {/* Ministry */}
-    <div className="skeleton h-3.5 w-40" aria-hidden="true" />
+    <div className="skeleton h-3.5 w-40 rounded" aria-hidden="true" />
 
-    {/* Scheme name */}
-    <div className="space-y-1.5" aria-hidden="true">
-      <div className="skeleton h-5 w-full" />
-      <div className="skeleton h-5 w-4/5" />
+    {/* Scheme name — two lines */}
+    <div className="space-y-2" aria-hidden="true">
+      <div className="skeleton h-5 w-full rounded" />
+      <div className="skeleton h-5 w-4/5 rounded" />
     </div>
 
-    {/* Benefit summary */}
+    {/* Benefit summary — three lines */}
     <div className="space-y-1.5 flex-1" aria-hidden="true">
-      <div className="skeleton h-4 w-full" />
-      <div className="skeleton h-4 w-5/6" />
-      <div className="skeleton h-4 w-3/4" />
+      <div className="skeleton h-4 w-full rounded" />
+      <div className="skeleton h-4 w-5/6 rounded" />
+      <div className="skeleton h-4 w-3/4 rounded" />
     </div>
 
     {/* Eligibility bar */}
-    <div className="skeleton h-2 w-full rounded-pill mt-1" aria-hidden="true" />
+    <div className="skeleton h-2 w-full rounded-full mt-1" aria-hidden="true" />
 
-    {/* Footer: deadline + explore button */}
+    {/* Footer: deadline chip + explore button */}
     <div className="flex items-center justify-between mt-1" aria-hidden="true">
-      <div className="skeleton h-5 w-24 rounded-pill" />
-      <div className="skeleton h-8 w-24 rounded-input" />
+      <div className="skeleton h-5 w-24 rounded-full" />
+      <div className="skeleton h-8 w-24 rounded-lg" />
     </div>
 
     {/* Screen reader text */}
@@ -82,8 +80,6 @@ interface SkeletonGridProps {
 
 /**
  * Renders a responsive grid of SkeletonSchemeCard placeholders.
- * The grid container uses `aria-live="polite"` so a screen reader will
- * announce when real content replaces the skeletons.
  */
 export const SkeletonGrid: React.FC<SkeletonGridProps> = ({ count = 6 }) => (
   <div
