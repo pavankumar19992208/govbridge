@@ -69,7 +69,8 @@ class Settings:
             self.ALLOWED_ORIGINS = [
                 "http://localhost:5173",
                 "http://localhost:3000",
-                "https://govbridge-ui-udgx7vrp3q-uc.a.run.app",
+                # Production: Google Cloud Run frontend
+                "https://govbridge-frontend-92069572290.us-central1.run.app",
             ]
 
     @property
