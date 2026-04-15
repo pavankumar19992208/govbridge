@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "appName": "GovBridge",
+    "tagline": "Your Government Scheme Guide",
+    "saved": "Saved",
+    "tasks": "Tasks",
+    "profile": "Profile"
+  },
+  "input": {
+    "placeholder": "Describe your situation or search for schemes...",
+    "listening": "Listening...",
+    "voiceBtn": "Start voice input",
+    "uploadBtn": "Upload document or image",
+    "sendBtn": "Search schemes",
+    "chars": "characters",
+    "imageAdded": "Image added",
+    "removeImage": "Remove image"
+  },
+  "quickPrompts": {
+    "title": "Quick searches"
+  },
+  "schemes": {
+    "resultsFor": "Results for",
+    "noResults": "No schemes found",
+    "noResultsHint": "Try a different search or use voice/image input",
+    "explore": "Explore →",
+    "save": "Save scheme",
+    "saved": "Saved",
+    "setReminder": "Set reminder",
+    "addToTasks": "Add to tasks",
+    "confidence": "Match",
+    "closingIn": "Closing in",
+    "days": "days",
+    "deadline": "Deadline",
+    "benefit": "Benefit",
+    "beneficiaries": "Beneficiaries",
+    "mode": "Application Mode",
+    "overview": "Overview",
+    "eligibility": "Eligibility",
+    "documents": "Documents Required",
+    "howToApply": "How to Apply",
+    "contact": "Contact",
+    "applyNow": "Apply Now →",
+    "share": "Share",
+    "back": "Back to schemes"
+  },
+  "tasks": {
+    "title": "My Tasks",
+    "empty": "All caught up!",
+    "emptyHint": "Add tasks from scheme detail pages",
+    "completed": "Completed",
+    "dueDate": "Due",
+    "markDone": "Mark as done",
+    "delete": "Delete task"
+  },
+  "profile": {
+    "title": "Your Profile",
+    "completeness": "Profile completeness",
+    "save": "Save Profile",
+    "name": "Full Name",
+    "state": "State / UT",
+    "occupation": "Occupation",
+    "income": "Annual Income",
+    "gender": "Gender",
+    "caste": "Category",
+    "languages": "Preferred Language",
+    "age": "Age"
+  },
+  "saved": {
+    "title": "Saved Schemes",
+    "empty": "No saved schemes yet",
+    "emptyHint": "Save schemes from search results to access them quickly"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "en": "EN",
+    "hi": "हि"
+  }
+}
