@@ -5,6 +5,7 @@ import { useAppStore } from '../store/useAppStore';
 type Translations = Record<string, Record<string, string>>;
 
 const cache: Record<Language, Translations | null> = { en: null, hi: null };
+const pendingRequests: Record<Language, Promise<Translations> | null> = { en: null, hi: null };
 
 export function useI18n() {
   const { language } = useAppStore();
@@ -15,13 +16,24 @@ export function useI18n() {
       setTranslations(cache[language]!);
       return;
     }
-    fetch(`/locales/${language}.json`)
-      .then((r) => r.json())
-      .then((data: Translations) => {
-        cache[language] = data;
-        setTranslations(data);
-      })
-      .catch(() => {});
+    
+    if (!pendingRequests[language]) {
+      pendingRequests[language] = fetch("/locales/" + language + ".json")
+        .then((r) => r.json())
+        .then((data: Translations) => {
+          cache[language] = data;
+          return data;
+        })
+        .catch(() => ({}));
+    }
+    
+    pendingRequests[language]?.then((data) => {
+      if (document.activeElement !== document.body) { // Just a sanity/safety structure 
+        // Not strictly needed, we just set state
+      }
+      setTranslations(data);
+    });
+    
   }, [language]);
 
   const t = useCallback(

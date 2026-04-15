@@ -10,6 +10,21 @@ export default defineConfig(({ mode }) => {
     base: '/',
     build: {
       outDir: 'dist',
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              if (id.includes('react') || id.includes('react-dom')) {
+                return 'vendor-react';
+              }
+              if (id.includes('@tanstack')) {
+                return 'vendor-query';
+              }
+              return 'vendor'; // all other node dependencies
+            }
+          }
+        }
+      }
     },
     server: {
       proxy: {

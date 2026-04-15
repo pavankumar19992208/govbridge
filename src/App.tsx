@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
@@ -8,11 +8,12 @@ import { BottomNav } from './components/layout/BottomNav';
 import { ProfileDrawer } from './components/profile/ProfileDrawer';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
-import { HomePage } from './pages/Home';
-import { SchemeDetailPage } from './pages/SchemeDetailPage';
-import { TasksPage } from './pages/TasksPage';
-import { SavedSchemesPage } from './pages/SavedSchemesPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+// Dynamic lazy imports to reduce main bundle size (Performance Win)
+const HomePage = React.lazy(() => import('./pages/Home').then(m => ({ default: m.HomePage })));
+const SchemeDetailPage = React.lazy(() => import('./pages/SchemeDetailPage').then(m => ({ default: m.SchemeDetailPage })));
+const TasksPage = React.lazy(() => import('./pages/TasksPage').then(m => ({ default: m.TasksPage })));
+const SavedSchemesPage = React.lazy(() => import('./pages/SavedSchemesPage').then(m => ({ default: m.SavedSchemesPage })));
+const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,15 +37,17 @@ function AppShell() {
       <Navbar onProfileOpen={() => setProfileOpen(true)} />
 
       <ErrorBoundary>
-        <div className="flex-1 pb-16 md:pb-0">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/scheme/:id" element={<SchemeDetailPage />} />
-            <Route path="/tasks" element={<TasksPage />} />
-            <Route path="/saved" element={<SavedSchemesPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </div>
+        <Suspense fallback={<div className="flex-1 flex justify-center items-center h-screen"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}>
+          <div className="flex-1 pb-16 md:pb-0">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/scheme/:id" element={<SchemeDetailPage />} />
+              <Route path="/tasks" element={<TasksPage />} />
+              <Route path="/saved" element={<SavedSchemesPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </div>
+        </Suspense>
       </ErrorBoundary>
 
       <BottomNav />
