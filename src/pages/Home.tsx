@@ -106,24 +106,25 @@ export const HomePage: React.FC = () => {
           id="hero-heading"
           className="text-3xl sm:text-4xl font-bold text-brand-text leading-tight mb-3"
         >
-          Find Government Schemes{" "}
+          Find Government Schemes &amp; Scholarships{" "}
           <span className="text-primary">Made for You</span>
         </h1>
         <p className="text-brand-text-secondary text-base max-w-xl mx-auto">
-          Search by text, voice, or upload a document. Designed for low-literacy
-          users, rural citizens, and anyone who finds government portals overwhelming.
-          We match you with the most relevant schemes in seconds.
+          Search by text, voice, or upload a document. For farmers, students,
+          women, senior citizens &amp; anyone who finds government portals
+          overwhelming — we match you with the most relevant schemes and
+          scholarships in seconds.
         </p>
       </section>
 
       {/* ── Messy Inputs — accessibility feature banner ───────────────────── */}
       <section
-        className="mb-8 max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4"
+        className="mb-8 max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4"
         aria-labelledby="input-methods-heading"
         role="region"
       >
         <h2 id="input-methods-heading" className="sr-only">
-          Three ways to find schemes — for all literacy levels
+          Four ways to find schemes — for all literacy levels, including students
         </h2>
 
         {/* Voice input card */}
@@ -174,6 +175,23 @@ export const HomePage: React.FC = () => {
           <p className="text-xs text-brand-text-secondary">
             Type a few keywords to get direct scheme matches — works in Hindi
             and English.
+          </p>
+        </div>
+
+        {/* Student & Scholarship card */}
+        <div className="bg-brand-surface p-4 rounded-xl border border-brand-border flex flex-col items-center text-center">
+          <div
+            className="w-10 h-10 bg-brand-bg rounded-full flex items-center justify-center mb-3 text-secondary"
+            aria-hidden="true"
+          >
+            <span className="text-lg" aria-hidden="true">🎓</span>
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-brand-text">
+            🏅 Students &amp; Scholarships
+          </h3>
+          <p className="text-xs text-brand-text-secondary">
+            Find merit scholarships, NSP portal schemes, SC/ST/OBC scholarships,
+            exam fee waivers, free coaching &amp; laptop schemes.
           </p>
         </div>
       </section>

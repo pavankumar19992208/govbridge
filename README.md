@@ -60,10 +60,33 @@ India has over **1,000 central and state government welfare schemes** — yet **
 | Group | Problem | GovBridge Solution |
 |-------|---------|-------------------|
 | 👨‍🌾 Rural farmers | Cannot read English portals | Speak in Hindi, get farming schemes |
+| 🎓 Students | Unaware of 50+ scholarship schemes & exam waivers | Search by class/category → NSP scholarships, merit schemes, free coaching |
 | 👵 Senior citizens | Overwhelmed by multi-step forms | Photo of Aadhaar → instant profile |
 | 🏚️ BPL families | Don't know which schemes exist | Voice search → ranked matches |
 | 👩 Women in rural areas | No access to internet cafes | Offline-capable PWA + voice input |
-| 🎓 Low-literacy users | Cannot type queries | Speak naturally in regional dialect |
+| 📚 SC/ST/OBC students | Unaware of category-specific scholarships | Filter by caste category → pre-matric, post-matric schemes |
+| 🎯 Exam aspirants | Don't know about free coaching schemes | Search "free coaching" → PM Free Coaching, NMMSS, NEC merit schemes |
+
+---
+
+### 🎓 Student & Scholarship Coverage
+
+GovBridge explicitly covers India's scholarship ecosystem via the **National Scholarship Portal** (`scholarships.gov.in`) and Ministry databases:
+
+| Scheme | Eligible Students | Benefit |
+|--------|------------------|---------|
+| **NSP Pre-Matric Scholarship** | SC/ST/OBC/Minority, Class 1–10 | ₹1,000–₹10,000/year |
+| **NSP Post-Matric Scholarship** | SC/ST/OBC/Minority, Class 11+ | ₹3,000–₹15,000/year |
+| **Merit Cum Means Scholarship** | Minority students in professional courses | ₹30,000/year |
+| **PM Scholarship Scheme** | Ex-servicemen wards | ₹25,000–₹36,000/year |
+| **NMMSS Scholarship** | Class 9–12 rural students | ₹12,000/year |
+| **INSPIRE Scholarship** | Top 1% science students in Class 12 | ₹60,000/year |
+| **Central Sector Scheme** | Top 80th percentile, Class 12 pass | ₹10,000–₹20,000/year |
+| **Free Coaching Scheme (MoSJE)** | SC/OBC UPSC/JEE/NEET aspirants | Free coaching |
+| **Laptop/Tablet Scheme** | State-specific, meritorious students | Free device |
+| **Begum Hazrat Mahal Scholarship** | Minority girl students, Class 9–12 | ₹5,000–₹6,000/year |
+
+> 💡 **Try it**: Type *"scholarship for OBC student in Bihar"* or *"NSP minority scholarship deadline"* — GovBridge uses Google Search Grounding to fetch live application deadlines and amounts directly from `scholarships.gov.in`.
 
 ---
 

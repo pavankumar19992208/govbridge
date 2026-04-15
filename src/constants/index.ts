@@ -1,14 +1,23 @@
 export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 export const QUICK_PROMPTS = [
-  { id: '1', label: 'Farmer schemes in AP', label_hi: 'आंध्र प्रदेश में किसान योजनाएं', icon: '🌾' },
-  { id: '2', label: 'Student scholarships', label_hi: 'छात्र छात्रवृत्ति', icon: '🎓' },
-  { id: '3', label: "Women's welfare schemes", label_hi: 'महिला कल्याण योजनाएं', icon: '👩' },
-  { id: '4', label: 'Daily wage worker benefits', label_hi: 'दैनिक मजदूर लाभ', icon: '🏗️' },
-  { id: '5', label: 'Senior citizen pension', label_hi: 'वरिष्ठ नागरिक पेंशन', icon: '👴' },
-  { id: '6', label: 'Housing schemes', label_hi: 'आवास योजनाएं', icon: '🏠' },
-  { id: '7', label: 'Skill development', label_hi: 'कौशल विकास', icon: '🔧' },
-  { id: '8', label: 'Health insurance', label_hi: 'स्वास्थ्य बीमा', icon: '🏥' },
+  { id: '1',  label: 'Farmer schemes in AP',             label_hi: 'आंध्र प्रदेश में किसान योजनाएं',  icon: '🌾' },
+  { id: '2',  label: 'Student scholarships',             label_hi: 'छात्र छात्रवृत्ति',               icon: '🎓' },
+  { id: '3',  label: "Women's welfare schemes",          label_hi: 'महिला कल्याण योजनाएं',            icon: '👩' },
+  { id: '4',  label: 'Daily wage worker benefits',       label_hi: 'दैनिक मजदूर लाभ',                icon: '🏗️' },
+  { id: '5',  label: 'Senior citizen pension',           label_hi: 'वरिष्ठ नागरिक पेंशन',           icon: '👴' },
+  { id: '6',  label: 'Housing schemes',                  label_hi: 'आवास योजनाएं',                   icon: '🏠' },
+  { id: '7',  label: 'Skill development',                label_hi: 'कौशल विकास',                    icon: '🔧' },
+  { id: '8',  label: 'Health insurance',                 label_hi: 'स्वास्थ्य बीमा',                icon: '🏥' },
+  // ── Student focused prompts ──────────────────────────────────────────────
+  { id: '9',  label: 'Merit cum means scholarship',      label_hi: 'मेरिट कम मीन्स छात्रवृत्ति',   icon: '🏅' },
+  { id: '10', label: 'SC/ST student scholarship',        label_hi: 'SC/ST छात्र छात्रवृत्ति',       icon: '📚' },
+  { id: '11', label: 'OBC scholarship for students',     label_hi: 'OBC छात्र छात्रवृत्ति',         icon: '📖' },
+  { id: '12', label: 'Minority scholarship scheme',      label_hi: 'अल्पसंख्यक छात्रवृत्ति',       icon: '🕌' },
+  { id: '13', label: 'NMMSS scholarship exam',           label_hi: 'NMMSS परीक्षा छात्रवृत्ति',    icon: '✏️' },
+  { id: '14', label: 'PM scholarship for higher study',  label_hi: 'PM उच्च अध्ययन छात्रवृत्ति',  icon: '🏛️' },
+  { id: '15', label: 'Laptop and tablet scheme student', label_hi: 'लैपटॉप/टैबलेट योजना छात्र',   icon: '💻' },
+  { id: '16', label: 'Free coaching scheme',             label_hi: 'निःशुल्क कोचिंग योजना',        icon: '📝' },
 ];
 
 export const CATEGORIES = {
