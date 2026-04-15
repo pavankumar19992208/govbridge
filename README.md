@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Gemini](https://img.shields.io/badge/Gemini-3.1--flash-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Cloud Run](https://img.shields.io/badge/Cloud%20Run-Deployed-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://cloud.google.com/run)
+[![Cloud Run](https://img.shields.io/badge/Cloud%20Run-Live-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://govbridge-frontend-92069572290.us-central1.run.app)
 [![Tests](https://img.shields.io/badge/Tests-61%20Passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](#-testing)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
@@ -19,7 +19,7 @@
 
 <br/>
 
-[🚀 Live Demo](#-live-deployment) · [📖 Documentation](#-how-the-solution-works) · [🧪 Tests](#-testing) · [🔧 Setup](#-local-development)
+[🚀 Live Demo](https://govbridge-frontend-92069572290.us-central1.run.app) · [📖 Documentation](#-how-the-solution-works) · [🧪 Tests](#-testing) · [🔧 Setup](#-local-development)
 
 </div>
 
@@ -552,12 +552,13 @@ gcloud run deploy govbridge-ui \
   --allow-unauthenticated
 ```
 
-### Live URLs
+### 🌐 Live URLs
 | Service | URL |
 |---------|-----|
-| Frontend | `https://govbridge-ui-[hash]-uc.a.run.app` |
-| Backend API | `https://govbridge-api-[hash]-uc.a.run.app` |
-| API Docs | `https://govbridge-api-[hash]-uc.a.run.app/docs` |
+| 🖥️ Frontend | [https://govbridge-frontend-92069572290.us-central1.run.app](https://govbridge-frontend-92069572290.us-central1.run.app) |
+| ⚡ Backend API | [https://govbridge-api-92069572290.us-central1.run.app](https://govbridge-api-92069572290.us-central1.run.app) |
+| 📄 API Docs (Swagger) | [https://govbridge-api-92069572290.us-central1.run.app/docs](https://govbridge-api-92069572290.us-central1.run.app/docs) |
+| ❤️ Health Check | [https://govbridge-api-92069572290.us-central1.run.app/health](https://govbridge-api-92069572290.us-central1.run.app/health) |
 
 ---
 
